@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Generatori Online Gratuiti</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6fb;
+}
+
+header{
+background:linear-gradient(135deg,#6366f1,#8b5cf6);
+color:white;
+padding:40px;
+text-align:center;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.tool{
+display:none;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-top:30px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#6366f1;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+margin:5px 0;
+width:100%;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+background:#f1f5f9;
+padding:10px;
+border-radius:6px;
+}
+
+.back{
+margin-bottom:20px;
+display:inline-block;
+cursor:pointer;
+color:#6366f1;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚡ Generatori Online Gratuiti</h1>
+<p>Password, QR Code, Username, Numeri casuali e molto altro</p>
+</header>
+
+<div class="container">
+
+<div id="home">
+
+<div class="grid">
+
+<div class="card" onclick="openTool('password')">
+<h3>🔐 Generatore Password</h3>
+<p>Crea password sicure</p>
+</div>
+
+<div class="card" onclick="openTool('username')">
+<h3>👤 Generatore Username</h3>
+<p>Username casuali</p>
+</div>
+
+<div class="card" onclick="openTool('numeri')">
+<h3>🎲 Numeri Casuali</h3>
+<p>Genera numeri random</p>
+</div>
+
+<div class="card" onclick="openTool('qr')">
+<h3>📱 Generatore QR</h3>
+<p>QR code per link</p>
+</div>
+
+<div class="card" onclick="openTool('brand')">
+<h3>🚀 Nomi Azienda</h3>
+<p>Idee per brand</p>
+</div>
+
+<div class="card" onclick="openTool('address')">
+<h3>🏠 Indirizzo Fake</h3>
+<p>Indirizzi casuali</p>
+</div>
+
+<div class="card" onclick="openTool('lorem')">
+<h3>📝 Lorem Ipsum</h3>
+<p>Testo di esempio</p>
+</div>
+
+<div class="card" onclick="openTool('cf')">
+<h3>🪪 Codice Fiscale</h3>
+<p>Generatore demo</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PASSWORD -->
+
+<div class="tool" id="password">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Generatore Password</h2>
+
+<input id="passLength" type="number" value="12">
+
+<button onclick="genPassword()">Genera</button>
+
+<div class="result" id="passwordResult"></div>
+
+</div>
+
+<!-- USERNAME -->
+
+<div class="tool" id="username">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Generatore Username</h2>
+
+<button onclick="genUsername()">Genera</button>
+
+<div class="result" id="usernameResult"></div>
+
+</div>
+
+<!-- NUMERI -->
+
+<div class="tool" id="numeri">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Numeri Casuali</h2>
+
+<input id="min" placeholder="Min">
+<input id="max" placeholder="Max">
+
+<button onclick="genNumber()">Genera</button>
+
+<div class="result" id="numberResult"></div>
+
+</div>
+
+<!-- QR -->
+
+<div class="tool" id="qr">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Generatore QR</h2>
+
+<input id="qrText" placeholder="Inserisci link o testo">
+
+<button onclick="genQR()">Genera</button>
+
+<br><br>
+
+<img id="qrImage">
+
+</div>
+
+<!-- BRAND -->
+
+<div class="tool" id="brand">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Nomi Azienda</h2>
+
+<button onclick="genBrand()">Genera</button>
+
+<div class="result" id="brandResult"></div>
+
+</div>
+
+<!-- ADDRESS -->
+
+<div class="tool" id="address">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Indirizzo Fake</h2>
+
+<button onclick="genAddress()">Genera</button>
+
+<div class="result" id="addressResult"></div>
+
+</div>
+
+<!-- LOREM -->
+
+<div class="tool" id="lorem">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Lorem Ipsum</h2>
+
+<button onclick="genLorem()">Genera</button>
+
+<div class="result" id="loremResult"></div>
+
+</div>
+
+<!-- CODICE FISCALE -->
+
+<div class="tool" id="cf">
+
+<div class="back" onclick="goHome()">← Torna alla home</div>
+
+<h2>Codice Fiscale (demo)</h2>
+
+<input id="nome" placeholder="Nome">
+<input id="cognome" placeholder="Cognome">
+
+<button onclick="genCF()">Genera</button>
+
+<div class="result" id="cfResult"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function openTool(id){
+
+document.getElementById("home").style.display="none"
+
+let tools=document.querySelectorAll(".tool")
+
+tools.forEach(t=>t.style.display="none")
+
+document.getElementById(id).style.display="block"
+
+}
+
+function goHome(){
+
+document.getElementById("home").style.display="block"
+
+let tools=document.querySelectorAll(".tool")
+
+tools.forEach(t=>t.style.display="none")
+
+}
+
+/* PASSWORD */
+
+function genPassword(){
+
+let chars="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%"
+
+let length=document.getElementById("passLength").value
+
+let pass=""
+
+for(let i=0;i<length;i++){
+
+pass+=chars[Math.floor(Math.random()*chars.length)]
+
+}
+
+passwordResult.innerText=pass
+
+}
+
+/* USERNAME */
+
+function genUsername(){
+
+let names=["luca","alex","mario","giulia","anna","leo"]
+
+let nums=Math.floor(Math.random()*999)
+
+usernameResult.innerText=names[Math.floor(Math.random()*names.length)]+nums
+
+}
+
+/* NUMERI */
+
+function genNumber(){
+
+let min=parseInt(document.getElementById("min").value)
+
+let max=parseInt(document.getElementById("max").value)
+
+let num=Math.floor(Math.random()*(max-min+1))+min
+
+numberResult.innerText=num
+
+}
+
+/* QR */
+
+function genQR(){
+
+let text=document.getElementById("qrText").value
+
+qrImage.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(text)
+
+}
+
+/* BRAND */
+
+function genBrand(){
+
+let start=["Tech","Nova","Smart","Next"]
+
+let end=["Lab","Hub","Works","Studio"]
+
+brandResult.innerText=start[Math.floor(Math.random()*start.length)]+" "+end[Math.floor(Math.random()*end.length)]
+
+}
+
+/* ADDRESS */
+
+function genAddress(){
+
+let streets=["Via Roma","Via Milano","Via Dante"]
+
+let city=["Milano","Roma","Torino"]
+
+addressResult.innerText=streets[Math.floor(Math.random()*streets.length)]+" "+Math.floor(Math.random()*200)+", "+city[Math.floor(Math.random()*city.length)]
+
+}
+
+/* LOREM */
+
+function genLorem(){
+
+loremResult.innerText="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+
+}
+
+/* CODICE FISCALE */
+
+function genCF(){
+
+let nome=document.getElementById("nome").value.substring(0,3).toUpperCase()
+
+let cognome=document.getElementById("cognome").value.substring(0,3).toUpperCase()
+
+cfResult.innerText=cognome+nome+"00A01H501X"
+
+}
+
+</script>
+
+</body>
+</html>
